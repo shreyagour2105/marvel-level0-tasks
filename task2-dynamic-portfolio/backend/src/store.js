@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { createSeedData } = require('./seed');
+const { createSeedData, migrateContent } = require('./seed');
 
 class JsonStore {
   constructor(filePath) {
@@ -11,6 +11,7 @@ class JsonStore {
   ensure() {
     fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
     if (!fs.existsSync(this.filePath)) this.write(createSeedData());
+    else { const data = this.read(); if (migrateContent(data)) this.write(data); }
   }
 
   read() {

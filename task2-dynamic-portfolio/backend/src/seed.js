@@ -1,5 +1,7 @@
 const bcrypt = require('bcryptjs');
 
+const CONTENT_REVISION = 1;
+
 function createSeedData() {
   return {
     ...{
@@ -9,7 +11,7 @@ function createSeedData() {
     "role": "Information Science & Engineering Student",
     "location": "Bengaluru, Karnataka, India",
     "email": "shreyagour2105@gmail.com",
-    "headline": "Building, breaking and understanding technology.",
+    "headline": "Shreya S Gour",
     "bio": "I'm a first-year Information Science and Engineering student at UVCE, Bengaluru, interested in cybersecurity, AI security and emerging technologies. I enjoy building practical applications and understanding how systems work. I'm currently developing my skills through independent projects, hackathons and hands-on experimentation.",
     "availability": "Open to internships, collaborations and hackathons.",
     "social": {
@@ -31,6 +33,7 @@ function createSeedData() {
       ],
       "repositoryUrl": "https://github.com/shreyagour2105/bankism-firewall",
       "liveUrl": "https://bankism-firewall.vercel.app",
+      "imageUrl": "/project-screenshots/bankism.webp",
       "featured": true,
       "color": "#64748b",
       "year": 2026
@@ -65,6 +68,7 @@ function createSeedData() {
       ],
       "repositoryUrl": "https://github.com/shreyagour2105/skycast-weather-app",
       "liveUrl": "https://shreyagour2105.github.io/skycast-weather-app/",
+      "imageUrl": "/project-screenshots/skycast.jpg",
       "featured": true,
       "color": "#2563eb",
       "year": 2026
@@ -82,6 +86,7 @@ function createSeedData() {
       ],
       "repositoryUrl": "https://github.com/shreyagour2105/alexa-studymate",
       "liveUrl": "",
+      "imageUrl": "/project-screenshots/studymate.jpg",
       "featured": false,
       "color": "#b45309",
       "year": 2026
@@ -113,21 +118,45 @@ function createSeedData() {
         "Vite"
       ],
       "repositoryUrl": "https://github.com/shreyagour2105/superpower-os",
-      "liveUrl": "",
+      "liveUrl": "https://main.d1ydm7xwqwpeuj.amplifyapp.com",
+      "imageUrl": "/project-screenshots/superpower.png",
       "featured": true,
       "color": "#7c3aed",
       "year": 2026
     }
   ],
   "skills": [
-    {"id":"skill-1","name":"Python (Basics)","category":"Programming","level":40},
-    {"id":"skill-2","name":"C (Basics)","category":"Programming","level":40},
-    {"id":"skill-3","name":"Java (Basics)","category":"Programming","level":40},
-    {"id":"skill-4","name":"Cybersecurity Fundamentals","category":"Security","level":40},
-    {"id":"skill-5","name":"Git","category":"Developer Tools","level":40},
-    {"id":"skill-6","name":"GitHub","category":"Developer Tools","level":40},
-    {"id":"skill-7","name":"HTML & CSS (Basics)","category":"Web Development","level":40}
-  ],
+    {
+        "id": "skill-1",
+        "name": "C",
+        "category": "Programming",
+        "level": 40
+    },
+    {
+        "id": "skill-2",
+        "name": "C++",
+        "category": "Programming",
+        "level": 40
+    },
+    {
+        "id": "skill-3",
+        "name": "Java",
+        "category": "Programming",
+        "level": 40
+    },
+    {
+        "id": "skill-4",
+        "name": "Git",
+        "category": "Developer Tools",
+        "level": 40
+    },
+    {
+        "id": "skill-5",
+        "name": "GitHub",
+        "category": "Developer Tools",
+        "level": 40
+    }
+],
   "achievements": [
     {
       "id": "achievement-1",
@@ -159,6 +188,7 @@ function createSeedData() {
     }
   ]
 },
+    contentRevision: CONTENT_REVISION,
     users: [
       {
         id: 'admin',
@@ -170,4 +200,22 @@ function createSeedData() {
   };
 }
 
-module.exports = { createSeedData };
+// Apply requested content cleanup once to existing data without changing admin credentials.
+function migrateContent(data) {
+  if ((data.contentRevision || 0) >= CONTENT_REVISION) return false;
+  const defaults = createSeedData();
+  if (data.profile.headline === 'Building, breaking and understanding technology.') data.profile.headline = data.profile.name;
+  data.profile.social = { ...data.profile.social, linkedin: defaults.profile.social.linkedin };
+  data.skills = defaults.skills;
+  data.achievements = data.achievements.filter(item => !/jigyasa scientific outreach programme|take charge.*global battery experiment/i.test(item.title));
+  for (const project of data.projects) {
+    const original = defaults.projects.find(item => item.id === project.id || item.title === project.title);
+    if (!original) continue;
+    if (original.imageUrl && !project.imageUrl) project.imageUrl = original.imageUrl;
+    if (original.liveUrl && !project.liveUrl) project.liveUrl = original.liveUrl;
+  }
+  data.contentRevision = CONTENT_REVISION;
+  return true;
+}
+
+module.exports = { createSeedData, migrateContent };

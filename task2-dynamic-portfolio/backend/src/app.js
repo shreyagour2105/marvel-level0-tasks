@@ -8,7 +8,7 @@ const { body } = require('express-validator');
 const { JsonStore } = require('./store');
 const { authenticate, validate, notFound, errorHandler } = require('./middleware');
 
-const publicFields = ({ users, ...data }) => data;
+const publicFields = ({ users, contentRevision, ...data }) => data;
 const collections = ['projects', 'skills', 'achievements'];
 
 function createApp(options = {}) {
@@ -37,6 +37,12 @@ function createApp(options = {}) {
     }
     const token = jwt.sign({ sub: user.id, email: user.email, role: user.role }, process.env.JWT_SECRET || 'development-only-secret', { expiresIn: '8h' });
     return res.json({ token, user: { id: user.id, email: user.email, role: user.role } });
+  });
+
+  app.get('/api/auth/session', authenticate, (req, res) => {
+    const user = store.read().users.find(item => item.id === req.user.sub && item.role === 'admin');
+    if (!user) return res.status(401).json({ error: 'Invalid or expired token' });
+    return res.json({ user: { id: user.id, email: user.email, role: user.role } });
   });
 
   const validators = {

@@ -56,7 +56,7 @@ test('production mode serves the built SPA without shadowing API routes', async 
   const app = createApp({ dataFile, frontendPath });
   const page = await request(app).get('/admin');
   assert.equal(page.status, 200);
-  assert.match(page.text, /Alex Morgan/);
+  assert.match(page.text, /Shreya S Gour/);
   assert.equal((await request(app).get('/api/health')).body.status, 'ok');
 });
 
@@ -79,4 +79,27 @@ test('validation returns useful errors', async () => {
   const response = await request(app).post('/api/skills').set('Authorization', `Bearer ${token}`).send({ name: '', category: '', level: 200 });
   assert.equal(response.status, 400);
   assert.ok(response.body.details.length >= 3);
+});
+
+test('existing portfolio content migrates once and preserves credentials and projects', async () => {
+  const {dataFile} = setup();
+  const saved = JSON.parse(fs.readFileSync(dataFile));
+  delete saved.contentRevision;
+  saved.profile.headline = 'Building, breaking and understanding technology.';
+  saved.skills.push({id:'old-skill',name:'Python',category:'Programming',level:40});
+  saved.achievements.push({id:'old',title:'Jigyasa Scientific Outreach Programme'},{id:'old2',title:'Take Charge - Global Battery Experiment'});
+  const originalHash = saved.users[0].passwordHash;
+  fs.writeFileSync(dataFile, JSON.stringify(saved));
+  const migratedApp = createApp({dataFile});
+  const migrated = JSON.parse(fs.readFileSync(dataFile));
+  assert.deepEqual(migrated.skills.map(s=>s.name),['C','C++','Java','Git','GitHub']);
+  assert.equal(migrated.achievements.length,4);
+  assert.equal(migrated.users[0].passwordHash,originalHash);
+  assert.equal(migrated.projects.length,saved.projects.length);
+  const token = await login(migratedApp);
+  assert.equal((await request(migratedApp).get('/api/auth/session').set('Authorization','Bearer invalid')).status,401);
+  assert.equal((await request(migratedApp).get('/api/auth/session').set('Authorization','Bearer '+token)).status,200);
+  const added = await request(migratedApp).post('/api/skills').set('Authorization','Bearer '+token).send({name:'New skill',category:'Other',level:10});
+  assert.equal(added.status,201);
+  assert.ok((await request(createApp({dataFile})).get('/api/skills')).body.some(s=>s.name==='New skill'));
 });

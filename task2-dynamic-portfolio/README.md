@@ -16,7 +16,7 @@ A full-stack portfolio with a responsive public site and authenticated content d
 - Node test suite covering public access, authentication, CRUD, validation, and persistence
 - Single-service production deployment: Express serves the Vite build
 
-The initial content contains six projects, seven beginner-level skills, and four recent milestones. The public site displays learning-stage labels rather than numerical proficiency scores.
+The initial content contains six projects, five skills, and four recent milestones. The public site displays skill names rather than numerical proficiency scores.
 
 ## Architecture
 
@@ -114,15 +114,12 @@ Fresh installations load the personalized seed. Existing JSON data is retained a
 ## Current limitations
 
 - JSON persistence supports one application instance, not horizontal scaling.
-- Project visuals are generated editorial mockups; image upload is not implemented.
-- JWT logout is client-side; server-side token revocation is not implemented.
+- Project visuals use genuine project screenshots wherever available. The SkyCast preview uses explicitly labeled sample forecast data. Projects without an available UI screenshot are shown as text cards.
+- JWT logout is client-side; expired or invalid tokens automatically redirect to login. Server-side token revocation is not implemented.
 - The API has no rate limiter. Add one before exposing the login route to sustained public traffic.
 
-## Content updates (November 2026)
+## Content update (December 2026)
 
-- Removed the 2023 CSIR–NAL Jigyasa and 2022 Royal Society of Chemistry Take Charge milestones from the initial portfolio data.
-- Simplified the initial skills to Python, C, Java (basics), cybersecurity fundamentals, Git, GitHub, and HTML/CSS basics.
-- Removed public skill percentage bars and added prominent LinkedIn navigation.
-- Reworded the projects section to avoid describing actual student projects as generic demo case studies.
+The exact five skills are C, C++, Java, Git and GitHub. The two school outreach achievements were removed, the hero uses the student name, and the projects section uses real interface screenshots rather than placeholders. A one-time data migration updates existing portfolio files without resetting admin credentials or project records.
 
-**Deployment note:** These changes update the repository source and default seed data. Existing deployed JSON data will not automatically be overwritten. If the hosted app already has a data file, update its skills and achievements in the admin dashboard or deliberately reseed after backing up the existing data. Also redeploy the updated frontend/backend from this consolidated repository.
+The Render service must deploy from this repository, with root directory `task2-dynamic-portfolio`, to receive these changes.
