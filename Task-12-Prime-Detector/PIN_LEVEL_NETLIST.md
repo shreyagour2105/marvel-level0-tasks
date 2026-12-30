@@ -1,10 +1,10 @@
 # Task 12: Pin-level 74HC gate netlists
 
-**Design artifact, not Tinkercad simulation evidence.** Correctness of equations tested in software only.
+The simplified allocation was built and tested. The raw allocation remains a design until verified.
 
 Use standard 14-pin DIP 74HC04 (inverters), 74HC08 (two-input AND), 74HC32 (two-input OR), and confirm DIP orientation against the physical notch. D,C,B,A are slide-switch common terminals, with outer terminals connected to opposite +5V and GND rails. Verify slider orientation in Tinkercad. Raw and simplified circuits have separate switches, gates and output LEDs. Prefixes enforce distinct signal nets.
 
-LED: gate final output -> series 330-ohm resistor -> LED anode -> LED cathode -> GND. All chips powered at +5V; check pin 14 - pin 7 before wiring logic.
+LED: gate final output -> series 470-ohm resistor -> LED anode -> LED cathode -> GND. All chips powered at +5V; check pin 14 - pin 7 before wiring logic.
 
 ### SIMP allocation
 
@@ -69,4 +69,35 @@ Gate totals: 4 NOT + 18 AND + 5 OR = 27 logic gates. IC totals: 1 74HC04 + 5 74H
 
 Record measured supply voltages and actual observed LED state for all 16 switch states in [the observation sheet](tinkercad_observations.csv). Do **not** claim 32/32 hardware passes until observed in Tinkercad. Logic tests are in [test_prime_logic.py](test_prime_logic.py).
 
-Breadboard-hole coordinates deliberately remain unspecified because they depend on actual component placement and cannot be inferred from a code netlist. No live Tinkercad editor is accessible through this GitHub connector.
+### Simplified board as wired
+
+DIP start columns: N1 = 18, A1 = 28, A2 = 38, O1 = 48. Pin 14 is E at the start column, pin 7 is F six columns to its right. Columns A–E and F–J form distinct strips. Switches span columns 2–4, 6–8, 10–12 and 14–16. The supply positive goes to +5 (upper positive rail, column 5), negative to −7 (upper ground). Ground bridge: −1 to _1 (lower ground). The 470 Ω resistor spans E57/G57. LED anode G61, cathode G60.
+
+Each pair below is one jumper. A + or − prefix denotes the upper rail; _ is the lower ground rail.
+
+```text
+Power +5V A18/+19 A28/+28 A38/+38 A48/+48
+Ground GND J24/_25 J34/_34 J44/_44 J54/_54 A19/-19 A21/-21 A23/-23 A49/-50 A50/-51
+Switches GND A2/-2 A6/-8 A10/-10 A14/-14
+Switches +5V A4/+4 A8/+9 A12/+13 A16/+16
+D E3/J18
+C E7/I20 D7/B32 C32/C43
+B E11/H22 G22/G32 I32/I39
+A E15/D29 C29/B39 D39/G42
+D′ I19/I28 G28/D33
+C′ H21/H29 J21/J38
+B′ G23/D42
+D′C′ I30/I31
+D′C A34/A30
+C′B H40/H41
+CB′ B44/B40
+D′C′B H33/H48
+D′CA D31/G49
+C′BA I43/I52
+CB′A A41/A52
+OR1 H50/H51
+OR2 G53/D53
+Output C54/C57
+LED I57/I61
+Return J60/_60
+```
