@@ -1,6 +1,6 @@
 # Task 12: Prime Number Detector with a Karnaugh Map
 
-**Status:** Repair guide and theoretical design complete; Tinkercad hardware simulation **NOT YET VERIFIED**. This folder is not a claim that all 16 circuit tests pass.
+**Status:** Boolean logic verified in Python for all 16 combinations (both equations); pin-level netlist prepared; Tinkercad hardware simulation **NOT YET VERIFIED**. This folder is not a claim that all 16 circuit tests pass.
 
 ## Assignment
 
@@ -92,3 +92,12 @@ Two adjacent K-map cells differ in only one input bit. Their corresponding minte
 - [ ] Attach three predicted-vs-actual measurements.
 
 **References:** [official Task 12](https://github.com/UVCE-Marvel/CL-CY-001/blob/main/LEVEL0.md#task-12-prime-number-detector-with-a-k-map), [74HC pinout overview](https://mokxi.com/docs/parts/74hc-logic-family).
+
+## New design and verification resources
+
+- [Complete chip/gate pin-level netlist](PIN_LEVEL_NETLIST.md) for raw and simplified designs (not yet physically placed in Tinkercad)
+- [Python Boolean tests](test_prime_logic.py): tests all 16 combinations independently for each equation
+- [Tinkercad observation worksheet](tinkercad_observations.csv): actual-results columns deliberately blank until real simulation
+- A clearly marked draft PDF report is available as a local download in the authoring conversation; the final report and verified Tinkercad link must only be published after simulation.
+
+**Validated:** 16/16 raw Boolean expected outputs, 16/16 simplified Boolean expected outputs. **Unvalidated:** 0/32 Tinkercad input combinations have been observed in this work session; this is *not* evidence that any circuit passed or failed. The previously photographed malfunctioning build is not replaced in Tinkercad.
