@@ -1,6 +1,6 @@
 # Task 12: Prime Number Detector with a Karnaugh Map
 
-**Both circuits passed 16/16 LED tests in Tinkercad.** [PDF report](MARVEL_Task_12_Prime_Detector.pdf) · [Owner’s editor](https://www.tinkercad.com/things/0JKoLncj1nc/editel?returnTo=%2Fdashboard%3Ftype%3Dcircuits) (not a public share link).
+**Both circuits passed 16/16 LED tests.** [Tinkercad viewing link](https://www.tinkercad.com/things/0JKoLncj1nc-marvel-task-12-prime-number-detector) · [One-page sheet](MARVEL_Task_12_Sheet.pdf) · [PDF report](MARVEL_Task_12_Prime_Detector.pdf)
 
 ## Assignment
 
@@ -96,4 +96,4 @@ The initial overload cleared after correcting the upper-row pin connections. The
 - [Observation log](tinkercad_observations.csv)
 - [PDF report](MARVEL_Task_12_Prime_Detector.pdf)
 
-A public link has not been issued. The invitation option grants editing access.
+The Tinkercad link is unlisted and viewable by anyone with the link. Both circuits are labeled. The original report predates the visibility change.
