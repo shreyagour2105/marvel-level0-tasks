@@ -1,17 +1,17 @@
 decimal,DCBA,expected_LED,raw_actual,simplified_actual,raw_pass,simplified_pass,measurement_note
-0,0000,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 73.6 µA
-1,0001,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 76.6 µA
-2,0010,ON,,ON,,PASS,Simplified supply: 5.00 V / 6.03 mA
-3,0011,ON,,ON,,PASS,Simplified supply: 5.00 V / 6.03 mA
-4,0100,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 75.6 µA
-5,0101,ON,,ON,,PASS,Simplified supply: 5.00 V / 6.03 mA
-6,0110,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 76.6 µA
-7,0111,ON,,ON,,PASS,Simplified supply: 5.00 V / 6.03 mA
-8,1000,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 71.6 µA
-9,1001,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 74.6 µA
-10,1010,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 74.6 µA
-11,1011,ON,,ON,,PASS,Simplified supply: 5.00 V / 6.03 mA
-12,1100,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 73.6 µA
-13,1101,ON,,ON,,PASS,Simplified supply: 5.00 V / 6.03 mA
-14,1110,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 74.6 µA
-15,1111,OFF,,OFF,,PASS,Simplified supply: 5.00 V / 77.6 µA
+0,0000,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 73.6 µA
+1,0001,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 76.6 µA; Raw supply: 5.00 V / 154 µA
+2,0010,ON,ON,ON,PASS,PASS,Simplified supply: 5.00 V / 6.03 mA; Raw supply: 5.00 V / 3.13 mA
+3,0011,ON,ON,ON,PASS,PASS,Simplified supply: 5.00 V / 6.03 mA
+4,0100,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 75.6 µA
+5,0101,ON,ON,ON,PASS,PASS,Simplified supply: 5.00 V / 6.03 mA
+6,0110,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 76.6 µA
+7,0111,ON,ON,ON,PASS,PASS,Simplified supply: 5.00 V / 6.03 mA
+8,1000,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 71.6 µA
+9,1001,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 74.6 µA
+10,1010,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 74.6 µA
+11,1011,ON,ON,ON,PASS,PASS,Simplified supply: 5.00 V / 6.03 mA
+12,1100,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 73.6 µA
+13,1101,ON,ON,ON,PASS,PASS,Simplified supply: 5.00 V / 6.03 mA; Raw supply: 5.00 V / 3.13 mA
+14,1110,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 74.6 µA
+15,1111,OFF,OFF,OFF,PASS,PASS,Simplified supply: 5.00 V / 77.6 µA; Raw supply: 5.00 V / 157 µA

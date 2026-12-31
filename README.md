@@ -19,7 +19,7 @@ The status describes the work linked here. It does not indicate approval by MARV
 | 9 | The “Joint” Venture: Soldering | Not in this repo | Soldering evidence not linked |
 | 10 | VRPS and Oscilloscope | Not in this repo | Lab measurements not linked |
 | 11 | 555 Astable Multivibrator | Not in this repo | 60% duty-cycle measurements not linked |
-| 12 | Prime Number Detector with a K-Map | In progress: simplified 16/16 in Tinkercad; raw pending | [Task 12 design guide](Task-12-Prime-Detector/README.md) · [Pin-level netlist](Task-12-Prime-Detector/PIN_LEVEL_NETLIST.md) · [Boolean tests](Task-12-Prime-Detector/test_prime_logic.py) · [Observation sheet](Task-12-Prime-Detector/tinkercad_observations.csv) |
+| 12 | Prime Number Detector with a K-Map | Both circuits passed 16/16; public link pending | [PDF report](Task-12-Prime-Detector/MARVEL_Task_12_Prime_Detector.pdf) · [Task 12 design guide](Task-12-Prime-Detector/README.md) · [Pin-level netlist](Task-12-Prime-Detector/PIN_LEVEL_NETLIST.md) · [Boolean tests](Task-12-Prime-Detector/test_prime_logic.py) · [Observation sheet](Task-12-Prime-Detector/tinkercad_observations.csv) |
 | 13 | Active Participation | Event and MOOC completed; certificate upload pending | [Participation and course details](Task-13-Active-Participation/README.md) |
 | 14 | Datasheet Report Writing | Report complete | [L293D motor driver report (PDF)](Task-14-L293D/MARVEL_Task_14_L293D_Report.pdf) |
 | 15 | SadServers: Command Line Murders | Solution verified | [Walkthrough](Task-15-SadServers/README.md) · [Successful result](Task-15-SadServers/images/SadServers-updated.png) |
@@ -84,4 +84,4 @@ The [walkthrough](Task-15-SadServers/README.md) explains how command-line tools 
 
 ### Task 12: Prime Number Detector
 
-The [simplified detector](https://www.tinkercad.com/things/0JKoLncj1nc/editel?returnTo=%2Fdashboard%3Ftype%3Dcircuits) passed all 16 switch settings in Tinkercad. See [measurements](Task-12-Prime-Detector/tinkercad_observations.csv), [0010 ON](Task-12-Prime-Detector/evidence/Task12_Simplified_0010_ON.jpg) and [0110 OFF](Task-12-Prime-Detector/evidence/Task12_Simplified_0110_OFF.jpg). The editor link is for the owner. The raw circuit, public link and final PDF are pending. Both equations also passed separate offline Boolean checks.
+The raw and simplified circuits each passed all 16 switch settings in Tinkercad. See the [report](Task-12-Prime-Detector/MARVEL_Task_12_Prime_Detector.pdf), [test results](Task-12-Prime-Detector/tinkercad_observations.csv) and [screenshots](Task-12-Prime-Detector/evidence/). The [editor link](https://www.tinkercad.com/things/0JKoLncj1nc/editel?returnTo=%2Fdashboard%3Ftype%3Dcircuits) is for the owner, not a public share link.

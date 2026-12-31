@@ -1,6 +1,6 @@
 # Task 12: Prime Number Detector with a Karnaugh Map
 
-**In progress.** The simplified detector passed 16/16 actual Tinkercad LED tests. The raw circuit has not been tested. The [owner’s editor](https://www.tinkercad.com/things/0JKoLncj1nc/editel?returnTo=%2Fdashboard%3Ftype%3Dcircuits) is not a public share link.
+**Both circuits passed 16/16 LED tests in Tinkercad.** [PDF report](MARVEL_Task_12_Prime_Detector.pdf) · [Owner’s editor](https://www.tinkercad.com/things/0JKoLncj1nc/editel?returnTo=%2Fdashboard%3Ftype%3Dcircuits) (not a public share link).
 
 ## Assignment
 
@@ -33,7 +33,7 @@
 F = D'C'BA' + D'C'BA + D'CB'A + D'CBA + DC'BA + DCB'A
 ```
 
-Implement each 4-input AND using cascaded 2-input AND gates (three per term), then OR the six minterm outputs with five 2-input OR gates. Raw gate count: **18 AND + 5 OR + 4 NOT = 27 individual 2-input/1-input gates**, assuming shared complements D', C', B', A'. Multi-input gates count differently; record the actual Tinkercad implementation.
+Implement each 4-input AND using cascaded 2-input AND gates (three per term), then OR the six minterm outputs with five 2-input OR gates. Raw gate count: **18 AND + 5 OR + 4 NOT = 27 individual 2-input/1-input gates**, assuming shared complements D', C', B', A'. Multi-input gates count differently; See the [actual wiring](PIN_LEVEL_NETLIST.md).
 
 ## K-map
 
@@ -55,15 +55,17 @@ F = D'C'B + D'CA + C'BA + CB'A
 
 This requires 8 two-input AND gates (two per three-input product), 3 two-input OR gates, and 3 shared inverters (D', C', B'): **14 gates**.
 
-## Simplified circuit: measured results
+## Measured results
 
-Switches read D, C, B, A from left to right. Left is 0, right is 1. The LED lit only for 2, 3, 5, 7, 11 and 13. The [observation log](tinkercad_observations.csv) records each switch setting and the supply reading. The raw columns are blank.
+Switches read D, C, B, A from left to right. Left is 0, right is 1. The LED lit only for 2, 3, 5, 7, 11 and 13. The [observation log](tinkercad_observations.csv) records each switch setting and the supply reading. The raw supply readings are recorded for the four screenshot cases.
 
 | DCBA | Decimal | Predicted | Raw | Simplified |
 |---|---:|---|---|---|
-| 0010 | 2 | ON | Pending | ON |
-| 1001 | 9 | OFF | Pending | OFF |
-| 1101 | 13 | ON | Pending | ON |
+| 0010 | 2 | ON | ON | ON |
+| 1001 | 9 | OFF | OFF | OFF |
+| 1101 | 13 | ON | ON | ON |
+
+### Simplified circuit
 
 During power checks, a voltmeter measured 5.00 V between pins 14 and 7 of each of the four ICs. Individual inverter, AND and OR outputs were probed before the next stage was connected. The final LED test showed 6.03 mA at each ON input, with no overload or damage warning.
 
@@ -73,8 +75,25 @@ During power checks, a voltmeter measured 5.00 V between pins 14 and 7 of each o
 
 ![0110: LED off, 5.00 V and 76.6 µA](evidence/Task12_Simplified_0110_OFF.jpg)
 
-## Files and remaining work
+## Raw circuit
 
-- [Pin allocation and actual simplified breadboard connections](PIN_LEVEL_NETLIST.md)
+The middle board carries the input switches, inverter and first three AND chips. The bottom board completes the six minterms, combines them with OR gates and drives the LED through a 330 Ω series resistor. The raw circuit has its own 5 V supply.
+
+The initial overload cleared after correcting the upper-row pin connections. The LED then lit at 1. Correcting the B input for minterm 3 and the inverted A input for minterm 2 resolved the fault. All 16 settings were checked after the changes.
+
+![0001: LED OFF, 5.00 V and 154 µA](evidence/Task12_Raw_0001_OFF.jpg)
+
+![0010: LED ON, 5.00 V and 3.13 mA](evidence/Task12_Raw_0010_ON.jpg)
+
+![1101: LED ON, 5.00 V and 3.13 mA](evidence/Task12_Raw_1101_ON.jpg)
+
+![1111: LED OFF, 5.00 V and 157 µA](evidence/Task12_Raw_1111_OFF.jpg)
+
+## Files
+
+- [Pin-level wiring for both circuits](PIN_LEVEL_NETLIST.md)
 - [Separate Boolean checks](test_prime_logic.py)
-- Pending: raw build and 16 raw tests, shared link, and final PDF with schematics, circled K-map and evidence.
+- [Observation log](tinkercad_observations.csv)
+- [PDF report](MARVEL_Task_12_Prime_Detector.pdf)
+
+A public link has not been issued. The invitation option grants editing access.
