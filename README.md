@@ -8,7 +8,7 @@ The status describes the work linked here. It does not indicate approval by MARV
 
 | Task | Topic | Status | Work and evidence |
 | --- | --- | --- | --- |
-| 1 | Print It Yourself | Not in this repo | Onshape designs and print evidence not linked |
+| 1 | Print It Yourself | STLs verified; slicing and supervised printing pending | [Task 1 files](Task-01-3D-Printing/README.md) · [3MF layout](Task-01-3D-Printing/Task1_3D_Printing.3mf) · [Report](Task-01-3D-Printing/Task_1_Report.pdf) |
 | 2 | Dynamic Portfolio & Admin Dashboard | Implementation available | [Setup and project notes](task2-dynamic-portfolio/README.md) · [Source](task2-dynamic-portfolio/) · [API tests](task2-dynamic-portfolio/backend/test/api.test.js) |
 | 3 | Working with GitHub | PR open; CI passed | [Bug report #315](https://github.com/UVCE-Marvel/git-task/issues/315) · [PR #316](https://github.com/UVCE-Marvel/git-task/pull/316) · [Passing run](https://github.com/UVCE-Marvel/git-task/actions/runs/44498241668) |
 | 4 | Hack the Hardware | Analysis documented | [Linux analysis](task4-hack-the-hardware/workspace/task4_analysis.md) · [Audit logs](task4-hack-the-hardware/workspace/audit_logs/) · [Hack assembly](task4-hack-the-hardware/nand2tetris/) |
